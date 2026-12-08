@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Alforria</title>
+  </head>
+  <body class="pagina-form-turma">
+    <main>
+      <h1>Formulário - Turma</h1>
+      
+      <form id="form-turma">
+        <input id="codigo-disc" name="codigo-disc" required placeholder="Código Disciplina" />
+        <input id="num-turma" name="num-turma" required placeholder="Número da Turma" />
+        <fieldset>
+          <legend>Semestre:</legend>
+          <label>
+            <input type="radio" name="semestre" value="1" required />
+            1
+          </label>
+          <label>
+            <input type="radio" name="semestre" value="2"/>
+            2
+          </label>  
+        </fieldset>
+        
+        <table id="horarios"></table>
+        <button type="submit">Salvar</button>
+      </form>
+    </main>
+
+    <footer class="credito">Alforria · PIBITI 2026-2027 · DIN/UEM</footer>
+    
+    <script>
+      const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const horas = ['07:45', '08:35', '09:40','10:30','11:20','13:30', '14:20','15:20','16:10', '17:00', '19:30', '20:20', '21:20', '22:10'];
+      const tabela = document.getElementById('horarios');
+
+      tabela.innerHTML =
+          `<tr><th></th>${dias.map(d => `<th>${d}</th>`).join('')}</tr>` +
+          horas.map(h => `<tr><th>${h}</th>${dias.map(d =>
+          `<td><input type="checkbox" name="horario" value="${d}-${h}"
+                      aria-label="${d} ${h}"></td>`
+          ).join('')}</tr>`).join('');
+
+      document.getElementById('form-turma').addEventListener('submit', e => {
+          e.preventDefault();
+          const marcados = new FormData(e.target).getAll('horario');
+          console.log(marcados);
+      });
+    </script>
+  </body>
+</html>
