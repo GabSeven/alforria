@@ -5,8 +5,9 @@
 }
 
 :root {
+  /* Variáveis */
   --fundo: #f7f3ee;
-  --texto: #3b3f2a;
+  --texto: #3b2f2a;
   --erro: #b5473a;
   --sucesso: #6b8f5e;
 
@@ -17,17 +18,19 @@
   --primaria: #8b5e3c;
 
   /* bordas e detalhes */
-  --borda: #d0cbbf;
+  --borda: #d9cbbf;
+
+  background-color: var(--fundo);
 }
 
 .pagina-login {
   color: var(--texto);
-  background-color: var(--fundo);
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 640px;
 }
 
 .pagina-login main {
@@ -38,6 +41,21 @@
 }
 
 #form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pagina-form-prof {
+  display: flex;
+}
+
+.pagina-form-prof main {
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina-form-prof form {
   display: flex;
   flex-direction: column;
   gap: 10px;
