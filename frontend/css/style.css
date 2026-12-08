@@ -1,0 +1,70 @@
+@import url("https://googleapis.com");
+
+* {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --fundo: #f7f3ee;
+  --texto: #3b3f2a;
+  --erro: #b5473a;
+  --sucesso: #6b8f5e;
+
+  /* cards e formulários */
+  --superficie: #fffdfa;
+
+  /* botões e links */
+  --primaria: #8b5e3c;
+
+  /* bordas e detalhes */
+  --borda: #d0cbbf;
+}
+
+.pagina-login {
+  color: var(--texto);
+  background-color: var(--fundo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.pagina-login main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.campos input:first-child {
+  border-radius: 8px 8px 0 0;
+}
+.campos input:last-child {
+  border-radius: 0 0 8px 8px;
+  border-top: none;
+}
+
+.credito {
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+svg {
+  display: block;
+}

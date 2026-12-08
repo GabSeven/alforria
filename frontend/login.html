@@ -5,24 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="./css/style.css" />
     <title>Alforria</title>
-    
-</head>
-<body>
+  </head>
+  <body class="pagina-login">
+    <main>
+      <svg
+        role="img"
+        aria-label="Logo Alforria - Correntes quebrando"
+        viewBox="0 0 116 126"
+        height="160px"
+      >
+        <use href="public/alforria.svg"></use>
+      </svg>
 
-    <form id="form-login">
-        <label>
-    Usuário
-    <input id="usuario" autocomplete="username" required />
-  </label>
+      <h1>Alforria</h1>
 
-  <label>
-      Senha
-      <input id="senha" type="password" autocomplete="current-password" required />
-    </label>
-    
-    <button type="submit">Entrar</button>
-</form>
+      <form id="form-login">
+        <div class="campos">
+          <input
+            id="usuario"
+            autocomplete="username"
+            required
+            placeholder="Usuário"
+          />
 
-<script type="module" src="./js/login.js"></script>
-</body>
+          <input
+            id="senha"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Senha"
+            required
+          />
+        </div>
+
+        <button type="submit">Entrar</button>
+      </form>
+    </main>
+    <footer class="credito">Alforria · PIBITI 2026–2027 · DIN/UEM</footer>
+    <script type="module" src="./js/login.js"></script>
+  </body>
 </html>
