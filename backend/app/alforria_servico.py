@@ -110,23 +110,25 @@ class AlforriaServico:
     
     def criar_professor(self, dados: NovoProfessor) -> dict:
         with self._lock, traduzindo_erros():
-            self._sessao.criar_professor(
+            professor = self._sessao.criar_professor(
                 dados.matricula,
                 dados.nome_completo,
                 temporario=dados.temporario
             )
-            
+            return professor_para_dict(professor)        
+        
     def listar_turmas(self):
         with self._lock:
             return [turma_para_dict(t) for t in self._sessao.listar_turmas()]
     
     def criar_turma(self, dados: NovaTurma) -> dict:
         with self._lock, traduzindo_erros():
-            self._sessao.criar_turma(
+            turma = self._sessao.criar_turma(
                 IdTurma(dados.codigo_disciplina, dados.numero_turma, dados.semestre),
                 horarios={Horario(dia, hora) for dia, hora in dados.horarios},
                 ch=dados.ch
             )
+            return turma_para_dict(turma)
     
     def atribuir(self, turma_id: str, matricula: str) -> bool:
         with self._lock, traduzindo_erros():
