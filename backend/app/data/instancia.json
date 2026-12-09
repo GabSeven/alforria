@@ -1,0 +1,31 @@
+{
+  "versao": 1,
+  "professores": [
+    {
+      "matricula": "p1",
+      "nome_completo": "Professor 1"
+    },
+    {
+      "matricula": "p2",
+      "nome_completo": "Professor 2"
+    },
+    {
+      "matricula": "p3",
+      "nome_completo": "Professor 3"
+    }
+  ],
+  "turmas": [
+    {
+      "id": "MAT101_01_1",
+      "professor_matricula": "p2"
+    },
+    {
+      "id": "MAT101_02_1",
+      "professor_matricula": null
+    },
+    {
+      "id": "ALG201_01_2",
+      "professor_matricula": null
+    }
+  ]
+}

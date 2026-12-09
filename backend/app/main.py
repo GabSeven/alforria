@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from .alforria_servico import AlforriaServico, carregar_servico
 from .dtos import NovaTurma, NovoProfessor
 from .erros import ErroConflito, ErroEntradaInvalida, ErroNaoEncontrado, ErroServico
-from .schemas import HorarioEntrada, ProfessorEntrada, TurmaEntrada
+from .schemas import ProfessorEntrada, TurmaEntrada
 
 CAMINHO = Path(__file__).resolve().parent / "data" / "instancia.json"
 
