@@ -58,11 +58,11 @@ def criar_professor(
 def listar_turmas(servico: ServicoDep):
    return servico.listar_turmas()
 
-@app.post("/api/turmas/{turma_id}/atribuir")
-def atribuir(turma_id: str, matricula: str, servico: ServicoDep):
-    return servico.atribuir(turma_id, matricula)    
+# @app.post("/api/turmas/{turma_id}/atribuir")
+# def atribuir(turma_id: str, matricula: str, servico: ServicoDep):
+#     return servico.atribuir(turma_id, matricula)    
 
-@app.post("api/turmas/", status_code=201)
+@app.post("/api/turmas/", status_code=201)
 def criar_turma(
     corpo: TurmaEntrada,
     servico: ServicoDep
@@ -72,7 +72,7 @@ def criar_turma(
             codigo_disciplina=corpo.codigo_disciplina,
             numero_turma=corpo.numero_turma,
             semestre=corpo.semestre,
-            horarios=tuple(corpo.horarios),
+            horarios=tuple((h.dia, h.hora) for h in corpo.horarios),
             ch=corpo.ch,
         )
     )
