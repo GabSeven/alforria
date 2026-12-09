@@ -17,8 +17,8 @@ from alforria import (
 )
 from alforria.aplicacao.operacoes import TurmaJaAtribuidaError, TurmaSemProfessorError
 from alforria.aplicacao.sessao import (
-    ProfesorJaExisteError,
     ProfessorInexistenteError,
+    ProfessorJaExisteError,
     TurmaInexistenteError,
     TurmaJaExisteError,
 )
@@ -33,7 +33,7 @@ _TRADUCAO: list[tuple[type[AlforriaError], type[ErroServico]]] = [
     (TurmaJaAtribuidaError, ErroConflito),
     (TurmaSemProfessorError, ErroConflito),
     (TurmaJaPossuiDonoError, ErroConflito),
-    (ProfesorJaExisteError, ErroConflito),
+    (ProfessorJaExisteError, ErroConflito),
     (TurmaJaExisteError, ErroConflito),
 ]
 
