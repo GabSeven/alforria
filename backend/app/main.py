@@ -16,13 +16,13 @@ from .schemas import (
 )
 
 CAMINHO = Path(__file__).resolve().parent / "data" / "instancia.json"
+FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.servico = carregar_servico(CAMINHO)
     yield
     
-
 app = FastAPI(lifespan=lifespan)
 
 def get_servico(request: Request):
@@ -34,7 +34,6 @@ _STATUS: list[tuple[type[ErroServico], int]] = [
     (ErroEntradaInvalida, 400)
 ]
 
-ServicoDep = Annotated[AlforriaServico, Depends(get_servico)]
 
 @app.exception_handler(ErroServico)
 def tratar_erro_servico(_request: Request, exc: ErroServico) -> JSONResponse:
@@ -42,15 +41,15 @@ def tratar_erro_servico(_request: Request, exc: ErroServico) -> JSONResponse:
     return JSONResponse(status_code=status, content={"detail": str(exc)})
 
 
+
+ServicoDep = Annotated[AlforriaServico, Depends(get_servico)]
+
 @app.get("/api/professores",  response_model=list[ProfessorResposta])
 def listar_professores(servico: ServicoDep) -> list[ProfessorResposta]:
    return servico.listar_professores()
 
 @app.post("/api/professores", status_code=201, response_model=ProfessorResposta)
-def criar_professor(
-    corpo: ProfessorRequisicao,
-    servico: ServicoDep
-) -> ProfessorResposta:
+def criar_professor(corpo: ProfessorRequisicao, servico: ServicoDep) -> ProfessorResposta:
     return servico.criar_professor(
         NovoProfessor(
             matricula=corpo.matricula,
@@ -67,11 +66,8 @@ def listar_turmas(servico: ServicoDep) -> list[TurmaResposta]:
 # def atribuir(turma_id: str, matricula: str, servico: ServicoDep):
 #     return servico.atribuir(turma_id, matricula)    
 
-@app.post("/api/turmas/", status_code=201, response_model=TurmaResposta)
-def criar_turma(
-    corpo: TurmaRequisicao,
-    servico: ServicoDep
-) -> TurmaResposta:
+@app.post("/api/turmas", status_code=201, response_model=TurmaResposta)
+def criar_turma(corpo: TurmaRequisicao, servico: ServicoDep) -> TurmaResposta:
     return servico.criar_turma(
         NovaTurma(
             codigo_disciplina=corpo.codigo_disciplina,
@@ -81,3 +77,5 @@ def criar_turma(
             ch=corpo.ch,
         )
     )
+
+app.frontend("/", directory=str(FRONTEND))
