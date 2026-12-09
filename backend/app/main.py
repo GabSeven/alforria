@@ -8,7 +8,12 @@ from fastapi.responses import JSONResponse
 from .alforria_servico import AlforriaServico, carregar_servico
 from .dtos import NovaTurma, NovoProfessor
 from .erros import ErroConflito, ErroEntradaInvalida, ErroNaoEncontrado, ErroServico
-from .schemas import ProfessorEntrada, TurmaEntrada
+from .schemas import (
+    ProfessorRequisicao,
+    ProfessorResposta,
+    TurmaRequisicao,
+    TurmaResposta,
+)
 
 CAMINHO = Path(__file__).resolve().parent / "data" / "instancia.json"
 
@@ -37,15 +42,15 @@ def tratar_erro_servico(_request: Request, exc: ErroServico) -> JSONResponse:
     return JSONResponse(status_code=status, content={"detail": str(exc)})
 
 
-@app.get("/api/professores")
-def listar_professores(servico: ServicoDep):
+@app.get("/api/professores",  response_model=list[ProfessorResposta])
+def listar_professores(servico: ServicoDep) -> list[ProfessorResposta]:
    return servico.listar_professores()
 
-@app.post("/api/professores", status_code=201)
+@app.post("/api/professores", status_code=201, response_model=ProfessorResposta)
 def criar_professor(
-    corpo: ProfessorEntrada,
+    corpo: ProfessorRequisicao,
     servico: ServicoDep
-):
+) -> ProfessorResposta:
     return servico.criar_professor(
         NovoProfessor(
             matricula=corpo.matricula,
@@ -54,19 +59,19 @@ def criar_professor(
         )
     )
 
-@app.get("/api/turmas")
-def listar_turmas(servico: ServicoDep):
+@app.get("/api/turmas", response_model=list[TurmaResposta])
+def listar_turmas(servico: ServicoDep) -> list[TurmaResposta]:
    return servico.listar_turmas()
 
 # @app.post("/api/turmas/{turma_id}/atribuir")
 # def atribuir(turma_id: str, matricula: str, servico: ServicoDep):
 #     return servico.atribuir(turma_id, matricula)    
 
-@app.post("/api/turmas/", status_code=201)
+@app.post("/api/turmas/", status_code=201, response_model=TurmaResposta)
 def criar_turma(
-    corpo: TurmaEntrada,
+    corpo: TurmaRequisicao,
     servico: ServicoDep
-):
+) -> TurmaResposta:
     return servico.criar_turma(
         NovaTurma(
             codigo_disciplina=corpo.codigo_disciplina,
