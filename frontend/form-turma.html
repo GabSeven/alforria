@@ -10,7 +10,7 @@
     <main>
       <h1>Formulário - Turma</h1>
       
-      <form id="form-turma">
+      <form id="formulario-turma">
         <input id="codigo-disc" name="codigo-disc" required placeholder="Código Disciplina" />
         <input id="num-turma" name="num-turma" required placeholder="Número da Turma" />
         <fieldset>
@@ -32,23 +32,6 @@
 
     <footer class="credito">Alforria · PIBITI 2026-2027 · DIN/UEM</footer>
     
-    <script>
-      const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-      const horas = ['07:45', '08:35', '09:40','10:30','11:20','13:30', '14:20','15:20','16:10', '17:00', '19:30', '20:20', '21:20', '22:10'];
-      const tabela = document.getElementById('horarios');
-
-      tabela.innerHTML =
-          `<tr><th></th>${dias.map(d => `<th>${d}</th>`).join('')}</tr>` +
-          horas.map(h => `<tr><th>${h}</th>${dias.map(d =>
-          `<td><input type="checkbox" name="horario" value="${d}-${h}"
-                      aria-label="${d} ${h}"></td>`
-          ).join('')}</tr>`).join('');
-
-      document.getElementById('form-turma').addEventListener('submit', e => {
-          e.preventDefault();
-          const marcados = new FormData(e.target).getAll('horario');
-          console.log(marcados);
-      });
-    </script>
+  <script type="module" src="./js/form-turma.js"></script>
   </body>
 </html>
